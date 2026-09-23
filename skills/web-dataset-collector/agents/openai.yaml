@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Dataset Collector"
+  short_description: "Collect reviewed text and image datasets locally"
+  default_prompt: "Use the local Web Dataset Collector workflow to plan, review, crawl, clean, and store approved text and image sources."

@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+httpx
+beautifulsoup4
+trafilatura
+pillow
+openpyxl
+python-dotenv
+

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Search</title>
+  <link rel="stylesheet" href="/static/styles.css?v=4" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">LOCAL WEB DATA AGENT</p>
+        <h1>Data Search</h1>
+        <p class="subtitle">用對話確認需求，讓 Agent 找來源、收集並整理成可追溯的本機資料。</p>
+      </div>
+      <span id="health" class="status-pill">檢查 Ollama…</span>
+    </header>
+
+    <section class="chat-shell" aria-label="Data Search 聊天室">
+      <div id="chat-log" class="chat-log" aria-live="polite">
+        <article class="message agent-message">
+          <div class="message-label">Data Search Agent</div>
+          <p>你好！請告訴我想蒐集的主題，例如「植物種類」或「電動機轉速」。我會先分析需求，再詢問你要使用哪些來源。</p>
+        </article>
+      </div>
+
+      <div class="chat-composer">
+        <div class="mode-row" role="radiogroup" aria-label="資料模式">
+          <label class="mode-option"><input type="radio" name="mode" value="text" checked />文字</label>
+          <label class="mode-option"><input type="radio" name="mode" value="image" />圖片</label>
+          <label class="mode-option"><input type="radio" name="mode" value="mixed" />圖文混合</label>
+        </div>
+        <div class="compose-row">
+          <textarea id="query" rows="2" placeholder="輸入你要蒐集的主題，例如：植物種類、植物疾病、電動機轉速"></textarea>
+          <button id="analyze-btn" class="primary">送出查詢</button>
+        </div>
+        <p class="composer-hint">Agent 會先提出搜尋詞與欄位推測，不會在你確認來源前開始爬蟲。</p>
+      </div>
+    </section>
+
+    <section class="card hidden" id="data-card">
+      <div class="section-title"><span>本機資料</span><h2>繼續對話</h2></div>
+      <p class="muted">收集完成後，可以針對已保存的本機文章提問。</p>
+      <div class="query-row"><input id="local-question" placeholder="例如：文章中提到的植物種類有哪些？" /><button id="query-btn">詢問 Agent</button></div>
+      <div id="answer" class="answer"></div>
+      <div id="data-preview"></div>
+    </section>
+
+    <footer>資料先保存 raw，再建立 processed；來源確認前不會啟動爬蟲。</footer>
+  </main>
+
+  <div id="source-overlay" class="source-overlay hidden" role="presentation">
+    <section class="source-dialog" role="dialog" aria-modal="true" aria-labelledby="source-title">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">需要你的選擇</p>
+          <h2 id="source-title">選擇要收集的來源</h2>
+        </div>
+        <button id="close-source-btn" class="close-button" type="button">稍後再選</button>
+      </div>
+      <p id="source-guidance" class="muted">只會抓取你勾選的網域。請確認來源是公開且允許自動存取；系統不繞過登入、驗證、付費牆或 robots 規則。</p>
+      <p id="source-status" class="error" aria-live="polite"></p>
+      <div class="source-columns">
+        <div><h3>文字來源</h3><div id="text-sources" class="source-list"></div></div>
+        <div><h3>圖片來源</h3><div id="image-sources" class="source-list"></div></div>
+      </div>
+      <label class="confirm-line"><input id="policy-confirm" type="checkbox" /> 我確認選取的是公開且允許自動存取的來源</label>
+      <button id="collect-btn" class="primary" type="button">確認並開始收集</button>
+    </section>
+  </div>
+
+  <script src="/static/app.js?v=6"></script>
+</body>
+</html>
