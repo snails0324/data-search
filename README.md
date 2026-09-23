@@ -35,7 +35,7 @@
 PowerShell：
 
 ```powershell
-Set-Location 'C:\Users\user\Desktop\Data Search'
+Set-Location '<path-to-your-clone>\Data Search'
 Copy-Item .env.example .env
 .\run_web.ps1
 ```

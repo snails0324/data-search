@@ -969,7 +969,7 @@ class OpenAlexBackend:
     def __init__(self) -> None:
         self.client = httpx.Client(
             headers={
-                "User-Agent": "DataSearch/0.1 (local research tool; mailto:local@example.com)",
+                "User-Agent": "DataSearch/0.1 (+https://github.com/snails0324/data-search)",
                 "Accept": "application/json",
             },
             timeout=20,
@@ -1047,7 +1047,7 @@ class CrossrefBackend:
     def __init__(self) -> None:
         self.client = httpx.Client(
             headers={
-                "User-Agent": "DataSearch/0.1 (local research tool; mailto:local@example.com)",
+                "User-Agent": "DataSearch/0.1 (+https://github.com/snails0324/data-search)",
                 "Accept": "application/json",
             },
             timeout=20,
