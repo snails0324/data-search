@@ -335,7 +335,7 @@ def search_documents(query: str, task_id: str | None = None, limit: int = 6) -> 
     terms = [term.strip().lower() for term in query.replace("，", " ").replace(",", " ").split() if term.strip()]
     with connect() as connection:
         if terms:
-            clauses = " OR ".join("LOWER(content) LIKE ?" for _ in terms)
+            clauses = "(" + " OR ".join("LOWER(content) LIKE ?" for _ in terms) + ")"
             params: list[Any] = [f"%{term}%" for term in terms]
         else:
             clauses, params = "1 = 1", []

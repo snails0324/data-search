@@ -418,6 +418,13 @@ def _fetch(url: str) -> httpx.Response | None:
             )
             response.raise_for_status()
             return response
+        except httpx.HTTPStatusError as error:
+            # 404/403 等 4xx 重試也不會成功，只有 429 與 5xx 才重試
+            status = error.response.status_code
+            if 400 <= status < 500 and status != 429:
+                return None
+            if attempt < MAX_RETRIES:
+                time.sleep(attempt)
         except httpx.HTTPError:
             if attempt < MAX_RETRIES:
                 time.sleep(attempt)
